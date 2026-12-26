@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fieldwork — Crissy Field Pavilion</title><style>/*STYLE*/</style></head>
+<body>
+<header><div class="brand"><span class="mark"><i></i><i></i><i></i></span>Fieldwork</div><span class="headerline"></span><span class="workspace">Site studio</span><div class="headend"><span class="status"><i></i><span id="saveState">Local project</span></span><button class="quiet" id="help" aria-label="Show controls" title="Controls">?</button></div></header>
+<main><section id="view" aria-label="Interactive site viewport"><canvas id="canvas" tabindex="0" aria-label="3D site. Drag to orbit, scroll to zoom."></canvas>
+<div class="project"><div class="kicker"><b></b> SAMPLE PROJECT</div><h1>Crissy Field Pavilion</h1><p><span data-icon="pin"></span> San Francisco, California</p></div>
+<div class="viewtools"><button id="home" aria-label="Reset camera" title="Reset camera" data-icon="frame"></button><button id="zoomIn" aria-label="Zoom in" title="Zoom in" data-icon="plus"></button><button id="zoomOut" aria-label="Zoom out" title="Zoom out" data-icon="minus"></button></div>
+<div class="north"><span>N</span><i id="needle"></i></div>
+<div id="touchpad"><button data-key="w" aria-label="Walk forward">↑</button><div><button data-key="a" aria-label="Step left">←</button><button data-key="s" aria-label="Walk backward">↓</button><button data-key="d" aria-label="Step right">→</button></div></div>
+<div class="bottom"><div id="action" hidden></div><div class="modebar" aria-label="Camera mode"><button class="active" data-mode="orbit"><span data-icon="orbit"></span>Orbit</button><button data-mode="walk"><span data-icon="walk"></span>Walk</button><button data-mode="map"><span data-icon="map"></span>Map</button></div><div id="hint">Drag to orbit · Scroll to zoom</div></div>
+<button id="mobileTools" aria-label="Open object library" data-icon="boxes"></button>
+</section>
+<aside id="panel"><div class="sectionHeading"><span class="label">WORKSPACE</span><button id="closePanel" aria-label="Close library" data-icon="close"></button></div><h2>Scene studio</h2>
+<div class="sectionTitle"><h3>Object library</h3><span class="count">04</span></div><p class="note">Pick an object, then click the site to place it.</p><div id="library"></div>
+<div class="sectionTitle divided"><h3>Placed objects</h3><span class="count" id="placedCount">00</span></div><div id="objects"></div>
+<div class="location"><div class="label">SITE LOCATION</div><button id="mapPreview" title="Open aerial map"><span class="pinmark"></span><span class="maptag" data-icon="expand"></span></button><div class="coords">37.80435° N &nbsp; 122.46410° W</div></div></aside></main>
+<footer><span class="footmode"><i></i><span id="viewLabel">Perspective view</span></span><span class="footsep">/</span><span>Units in meters</span><a href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer" target="_blank" rel="noopener">Aerial imagery · USGS The National Map ↗</a></footer>
+<dialog id="guide"><div class="sectionTitle"><h2>Studio controls</h2><button id="closeHelp" class="quiet" aria-label="Close controls">×</button></div><dl><dt>Orbit</dt><dd>Drag the site to rotate. Scroll or use + and − to zoom.</dd><dt>Walk</dt><dd>Use WASD or the arrow keys to move. Drag to look around. Hold Shift to run.</dd><dt>Map</dt><dd>Drag to pan across the aerial survey. Use the frame button to return to the pavilion.</dd><dt>Place objects</dt><dd>Pick an item in the library and click open ground or the pavilion floor. Use R to turn it and Esc to cancel.</dd><dt>Edit objects</dt><dd>Select a placed item in the list to move, rotate, or remove it. Edits save in this browser.</dd></dl></dialog>
+<script>/*THREE*/</script><script>/*ASSETS*/</script><script>/*MODELS*/</script><script>/*APP*/</script></body></html>

@@ -1,0 +1,14 @@
+const fs=require('fs');let a=fs.readFileSync('work/app.js','utf8');
+a=a.replace("pointerDown={x:e.clientX,y:e.clientY};canvas", "pointerDown={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY};canvas");
+a=a.replace("e.clientX-pointerDown.x,e.clientY-pointerDown.y)>4","e.clientX-pointerDown.startX,e.clientY-pointerDown.startY)>4");
+a=a.replace("pointerDown={x:e.clientX,y:e.clientY};if(mode", "pointerDown={...pointerDown,x:e.clientX,y:e.clientY};if(mode");
+a=a.replace("camera.position.x-=dx*.06;camera.position.z-=dy*.06;camera.lookAt(controlsTarget)","if(mode==='map'){camera.position.x-=dx*.15;camera.position.z-=dy*.15;controlsTarget.x-=dx*.15;controlsTarget.z-=dy*.15}else{const spherical=new T.Spherical().setFromVector3(camera.position.clone().sub(controlsTarget));spherical.theta-=dx*.006;spherical.phi=Math.max(.15,Math.min(1.4,spherical.phi+dy*.004));camera.position.copy(controlsTarget).add(new T.Vector3().setFromSpherical(spherical))}camera.lookAt(controlsTarget)");
+a=a.replace("mode=m;document","mode=m;scene.fog=m==='map'?null:new T.Fog('#c7d5c8',90,175);document");
+a=a.replaceAll("*dt*4","*dt*(keys.has('shift')?7:4)");
+a=a.replace("'arrowright'].includes(k)","'arrowright','shift'].includes(k)");
+a=a.replace("camera.position.set(walker.x+Math.sin(yaw)*3,2.8,walker.z+Math.cos(yaw)*3)","camera.position.set(walker.x+Math.sin(yaw)*4.8,3.2-pitch*2,walker.z+Math.cos(yaw)*4.8)");
+a += "\ndocument.querySelectorAll('#touchpad [data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)};b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.key)});\n";
+a=a.replace("<button data-act-rotate>","<button data-act-move>Move</button><button data-act-rotate>");
+a=a.replace("if(e.target.matches('[data-act-rotate]'))","if(e.target.matches('[data-act-move]')){placing='move';document.querySelector('#hint').textContent='Click ground to move the selected object'}if(e.target.matches('[data-act-rotate]'))");
+a=a.replace("const o=createItem(placing,p.x,p.z);setSelection(o.id);","if(placing==='move'){const o=objects.get(selected);o.group.position.set(p.x,groundY,p.z)}else{const o=createItem(placing,p.x,p.z);setSelection(o.id)}");
+fs.writeFileSync('work/app.js',a);
